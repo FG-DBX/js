@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let n = parseInt(prompt("请输入数组元素的数量"));
+        let arr = [];
+        let i = 0;
+        while (i < n) {
+            let num = parseInt(prompt(`请输入第 ${i + 1} 个元素`));
+            arr.push(num);
+            i++;
+        }
+       
+        let sum = 0;
+        let index = 0;
+        while (index < arr.length) {
+            if (arr[index] === 0) {
+                break;
+            }
+            sum += arr[index];
+            index++;
+        }
+        
+        alert(sum);
+    </script>
+</body>
+</html>

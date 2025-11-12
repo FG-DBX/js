@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+      
+let input = prompt("Пожалуйста, введите положительное целое число");
+let numStr = input.toString();
+let seen = new Set();
+let allUnique = true;
+
+for (let i = 0; i < numStr.length; i++) {
+    let digit = numStr[i];
+    if (seen.has(digit)) {
+        allUnique = false;
+    break;
+    }
+    seen.add(digit);
+}
+if (allUnique) {
+    alert("да");
+} else {
+    alert("нет");
+}
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       
+        function customBind(func, context) {
+            if (typeof func !== 'function') {
+                throw new TypeError('The first argument must be a function');
+            }
+
+          
+            return function(...args) {
+               
+                return func.apply(context, args);
+            };
+        }
+
+        const myObject1 = { data: 150 };
+        function run() { return this.data; }
+        const boundRun1 = customBind(run, myObject1);
+        console.log('测试 1 结果:', boundRun1()); 
+        const user = { name: 'a' };
+        function greet(message, punctuation) {
+            return `${message}, ${this.name}${punctuation}`;
+        }
+        const boundGreet = customBind(greet, user);
+        console.log('测试 2 结果:', boundGreet('h', '!')); 
+
+       
+        const company = {
+            department: 'Engineering',
+            getDeptInfo: function(location) {
+                return `Department: ${this.department}, Location: ${location}`;
+            }
+        };
+        const boundGetDept = customBind(company.getDeptInfo, company);
+        console.log('测试 3 结果:', boundGetDept('abc')); 
+       
+        function globalFunc() {
+            return this === window ? 'ccc' : 'Not global';
+        }
+        const boundGlobal = customBind(globalFunc, window);
+        console.log('测试 4 结果:', boundGlobal()); // 
+
+      
+        const calculator = { base: 10 };
+        function addNumbers(a, b, c) {
+            return this.base + a + b + c;
+        }
+        const boundAdd = customBind(addNumbers, calculator);
+        console.log('测试 5 结果:', boundAdd(2, 3, 5)); 
+    </script>
+</body>
+</html>

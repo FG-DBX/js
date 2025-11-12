@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>MyEventTarget 控制台示例</title>
+</head>
+<body>
+  <script>
+    function MyEventTarget() {
+      if (!(this instanceof MyEventTarget)) return new MyEventTarget();
+      this._listeners = Object.create(null);
+    }
+
+    MyEventTarget.prototype.addEventListener = function (type, listener, options) {
+      if (typeof listener !== 'function') return;
+      var once = false;
+      if (options && typeof options === 'object') once = !!options.once;
+      var list = this._listeners[type];
+      if (!list) list = this._listeners[type] = [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].fn === listener) return;
+      }
+      list.push({ fn: listener, once: once });
+    };
+
+    MyEventTarget.prototype.removeEventListener = function (type, listener) {
+      var list = this._listeners[type];
+      if (!list) return;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].fn === listener) {
+          list.splice(i, 1);
+          break;
+        }
+      }
+      if (list.length === 0) delete this._listeners[type];
+    };
+
+    MyEventTarget.prototype.dispatchEvent = function (event) {
+      if (!event || typeof event.type !== 'string') throw new TypeError('事件对象需要一个字符串类型的 type 属性');
+      var list = this._listeners[event.type];
+      if (!list || list.length === 0) return false;
+      var copy = list.slice();
+      try {
+        Object.defineProperty(event, 'target', { value: this, enumerable: true });
+      } catch (e) {}
+      for (var i = 0; i < copy.length; i++) {
+        var entry = copy[i];
+        entry.fn.call(this, event);
+        if (entry.once) this.removeEventListener(event.type, entry.fn);
+      }
+      return true;
+    };
+
+    // 测试示例
+    function doAction(event) {
+      console.log('事件触发:', event.type, '| 消息:', event.message);
+    }
+
+    var target = new MyEventTarget();
+    target.addEventListener('click', doAction);
+
+    console.log('触发第一次事件 (应输出消息)');
+    target.dispatchEvent({ type: 'click', message: 'Hi from MyEventTarget' });
+
+    target.removeEventListener('click', doAction);
+    console.log('触发第二次事件 (不会输出消息)');
+    target.dispatchEvent({ type: 'click', message: 'Hi again' });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <script>
+        function countNumbersInContext() {
+            function calculateSum(obj) {
+                let sum = 0;
+                for (const key in obj) {
+                    if (obj.hasOwnProperty(key)) {
+                        const value = obj[key]; 
+                        if (typeof value === 'function') continue;
+                        if (typeof value === 'number' && !isNaN(value)) {
+                            sum += value;
+                        }
+                        else if (typeof value === 'object' && value !== null) {
+                            sum += calculateSum(value);
+                        }
+                    }
+                }
+                return sum;
+            }
+            return calculateSum(this);
+        }
+
+        const myObject1 = {
+            data: 150,
+            name: "Abracadabra",
+            value: 74,
+            anotherValue: null,
+        };
+        myObject1.countNumbersInContext = countNumbersInContext;
+        console.log('示例 1 结果:', myObject1.countNumbersInContext()); // 输出 224
+        const myObject2 = {
+            data: 150,
+            nestedObject: {
+                value: 53,
+                anotherValue: 76,
+                deepNestedObject: {
+                    index: 45,
+                    name: "Abracadabra"
+                }
+            },
+        };
+        myObject2.countNumbersInContext = countNumbersInContext;
+        console.log('示例 2 结果:', myObject2.countNumbersInContext()); // 输出 324
+    </script>
+</body>
+</html>

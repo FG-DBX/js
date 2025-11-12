@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function makeCounter() {
+            let a = 0;
+            let b = []; 
+            
+            function increase(x = 1) {
+                b.push(a); 
+                a += x;
+            }
+            
+            function decrease(x = 1) {
+                b.push(a); 
+                a -= x;
+            }
+            
+            function getNumber() {
+                return a;
+            }
+            
+            function setNumber(x = 0) {
+                b.push(a); 
+                a = x;
+            }
+            
+            function resetNumber() {
+                b.push(a); 
+                a = 0;
+            }
+            
+            function goBack() {
+                if (b.length > 0) {
+                    a = b.pop(); 
+                }
+                
+            }
+            
+            return {
+                increase,
+                decrease,
+                getNumber,
+                setNumber,
+                resetNumber,
+                goBack
+            };
+        }
+
+        // 测试代码
+        const counter = makeCounter();
+        console.log("初始值:", counter.getNumber()); // 0
+        
+        counter.increase();
+        console.log("增加1:", counter.getNumber()); // 1
+        
+        counter.increase(10);
+        console.log("增加10:", counter.getNumber()); // 11
+        
+        counter.decrease();
+        console.log("减少1:", counter.getNumber()); // 10
+        
+        counter.decrease(3);
+        console.log("减少3:", counter.getNumber()); // 7
+        
+        counter.setNumber();
+        console.log("设置为0:", counter.getNumber()); // 0
+        
+        counter.setNumber(15);
+        console.log("设置为15:", counter.getNumber()); // 15
+        
+        counter.resetNumber();
+        console.log("重置:", counter.getNumber()); // 0
+        
+        console.log("开始测试goBack:");
+        counter.goBack();
+        console.log("回退一次:", counter.getNumber()); // 15
+        
+        counter.goBack();
+        console.log("回退两次:", counter.getNumber()); // 0
+        
+        counter.goBack();
+        console.log("回退三次:", counter.getNumber()); // 7
+        
+    </script>
+</body>
+</html>

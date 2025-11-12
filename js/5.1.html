@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <script>
+        const carPrototype = {
+            needInspection() {
+            
+                const requiredInspections = this.检查.filter(
+                    point => point > this.上次检查 && point <= this.里程
+                );
+               
+                return requiredInspections.length > 0;
+            }
+        };
+       
+        const tesla = {
+            里程: 15000,
+            检查: [10000, 20000, 50000, 100000],
+            上次检查: 10000
+        };
+
+        
+        Object.setPrototypeOf(tesla, carPrototype);
+
+        console.log("当前是否需要检查:", tesla.needInspection()); 
+        
+       
+        tesla.里程 = 21000;
+        console.log("里程21000时是否需要检查:", tesla.needInspection()); 
+    </script>
+</body>
+</html>
